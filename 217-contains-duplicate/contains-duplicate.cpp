@@ -2,14 +2,17 @@ class Solution {
 public:
     bool containsDuplicate(vector<int>& nums) {
 
-        unordered_map <int, int> freq;
+        int n = nums.size();
 
-        for(int x : nums){
-            freq[x]++;
-            if(freq[x]>1){
+        unordered_set<int> seen;
+
+        for (int i=0; i<n; i++){
+            
+            if(seen.find(nums[i]) != seen.end()){
                 return true;
-                break;
             }
+
+            seen.insert(nums[i]);
 
         }
 
